@@ -49,7 +49,7 @@ export const cutaway = {
     { name: "API", text: "PHP endpoints that keep sending fresh readings." },
     { name: "Data", text: "Every reading kept, so yesterday can be checked too." },
   ],
-  note: "PDU Drill Monitoring, 2024. Screen and layers are illustrations.",
+  note: "PDU Drill Monitoring, 2025 Screen and layers are illustrations.",
 };
 
 export const ending = {
