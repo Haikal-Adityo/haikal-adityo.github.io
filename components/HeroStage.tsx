@@ -57,8 +57,10 @@ export function HeroStage({ children }: { children: ReactNode }) {
   useFrame(stageRef, introDone, (elapsed) => {
     if (!scene.current) return;
     const { height, wall, tilt, say, columns } = scene.current;
-    // By now the first project panel covers the hero.
-    if (scrollY > height * 1.8) return;
+    // By now the first project panel covers the hero. A phone can then forget the wall.
+    const isCovered = scrollY > height * 1.8;
+    wall.style.visibility = isCovered && innerWidth <= 760 ? "hidden" : "";
+    if (isCovered) return;
 
     const m = motion.current;
     m.open += (clamp(scrollY / (height * 0.75)) - m.open) * follow(0.14, elapsed);

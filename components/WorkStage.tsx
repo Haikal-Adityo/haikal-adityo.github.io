@@ -14,7 +14,8 @@ export function WorkStage({ children }: { children: ReactNode }) {
 
   useFrame(stageRef, introDone, () => {
     const stage = stageRef.current;
-    if (!stage || !hasMotion()) return;
+    // Phones skip this, because it would redraw a large picture on every frame.
+    if (!stage || !hasMotion() || innerWidth <= 760) return;
     const { top } = stage.getBoundingClientRect();
     const height = stage.offsetHeight / stage.children.length;
     // From when the panel's top is 62% down the screen until it reaches the top.

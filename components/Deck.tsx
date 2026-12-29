@@ -10,7 +10,8 @@ import styles from "./Deck.module.css";
 /**
  * Sections stacked like sheets of paper, the first one on top. Scrolling past
  * the end of a sheet lifts it off the next one, which lies still below it,
- * rises a little slower, and gets lighter.
+ * rises a little slower, and gets lighter. While that happens, the parts that
+ * move have their own layers, so the browser does not redraw a whole section.
  */
 export function Deck({ children }: { children: ReactNode }) {
   const deckRef = useRef<HTMLDivElement>(null);
@@ -39,6 +40,7 @@ export function Deck({ children }: { children: ReactNode }) {
       const covered = clamp(starts[i + 1] / innerHeight);
       slot.style.setProperty("--covered", String(covered));
       slot.toggleAttribute("data-covered", covered > 0.55);
+      slot.toggleAttribute("data-moving", covered > 0 && covered < 1);
       slots[i].style.setProperty("--covers", String(covered));
     });
   });

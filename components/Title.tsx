@@ -23,6 +23,9 @@ type Props = {
  * A section title that unfolds when it scrolls into view, or in a deck, when the
  * sheet above lifts off it. It is plain text in
  * the HTML, and stays plain if the page opens at or below it, so it never blinks.
+ *
+ * Folding takes four 3D pieces per letter. Touch screens cannot bend the letters
+ * afterwards, so there the pieces only exist while the title unfolds.
  */
 export function Title({ text, id, className, foldStyle = "paper", bends = true }: Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -35,14 +38,32 @@ export function Title({ text, id, className, foldStyle = "paper", bends = true }
     const above = endOfSheetAbove(title);
     const isCovered = () =>
       above!.getBoundingClientRect().top > title.getBoundingClientRect().bottom + 30;
+    const isTouch = !matchMedia("(hover: hover)").matches;
+    let timer: ReturnType<typeof setTimeout>;
+    const unfold = () => {
+      setFolds("mount");
+      if (isTouch) timer = setTimeout(() => setFolds(null), 1200 + text.length * 30);
+    };
     const uncover = () => {
       if (isCovered()) return;
       removeEventListener("scroll", uncover);
-      setFolds("mount");
+      unfold();
     };
+    // Just before it comes into view.
+    const arrival = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        arrival.disconnect();
+        unfold();
+      },
+      { rootMargin: "0px 0px 60px" },
+    );
     const request = requestAnimationFrame(() => {
       if (!above) {
-        if (title.getBoundingClientRect().top > innerHeight) setFolds("scroll");
+        if (title.getBoundingClientRect().top <= innerHeight) return;
+        if (!isTouch) return setFolds("scroll");
+        import("./FoldedTitle");
+        arrival.observe(title);
       } else if (isCovered()) {
         // Load it now, so it is there in time.
         import("./FoldedTitle");
@@ -51,9 +72,11 @@ export function Title({ text, id, className, foldStyle = "paper", bends = true }
     });
     return () => {
       cancelAnimationFrame(request);
+      clearTimeout(timer);
+      arrival.disconnect();
       removeEventListener("scroll", uncover);
     };
-  }, [introDone]);
+  }, [introDone, text]);
 
   return (
     <h2 ref={titleRef} id={id} className={`${styles.title} ${className ?? ""}`}>

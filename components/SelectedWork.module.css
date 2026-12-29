@@ -113,6 +113,11 @@
     flex: 1;
     width: 100%;
     min-height: 0;
+    clip-path: none;
+  }
+
+  .picture img {
+    transform: none;
   }
 }
 

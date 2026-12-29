@@ -79,7 +79,27 @@
 /* The edge of the paper. */
 :global(html[data-motion]) .slot:not(:last-child) .sheet {
   border-radius: 0 0 clamp(24px, 2.6vw, 48px) clamp(24px, 2.6vw, 48px);
-  box-shadow: 0 10px 50px rgb(10 10 11 / calc(var(--covers, 1) * 0.4));
+}
+
+/* Its shadow, apart from the sheet, so it can fade without redrawing the sheet. */
+:global(html[data-motion]) .slot:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 80px;
+  border-radius: 0 0 clamp(24px, 2.6vw, 48px) clamp(24px, 2.6vw, 48px);
+  box-shadow: 0 10px 50px #0a0a0b66;
+  opacity: var(--covers, 1);
+  will-change: opacity;
+}
+
+.slot[data-moving] .content {
+  will-change: transform;
+}
+
+.slot[data-moving] .sheet::after {
+  will-change: opacity;
 }
 
 /* The shadow of the sheet above. */
