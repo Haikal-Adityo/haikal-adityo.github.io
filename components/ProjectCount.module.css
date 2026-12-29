@@ -1,0 +1,41 @@
+.count {
+  flex: none;
+  width: auto;
+  /* Beside the title, a little above it like a raised number. */
+  height: clamp(70px, 7.6vw, 138px);
+  margin-top: -0.6vw;
+}
+
+.solid,
+.outline {
+  font: 600 206px var(--sans);
+  letter-spacing: -0.05em;
+}
+
+.solid {
+  fill: var(--blue);
+}
+
+.outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+  transform: translate(-14px, -9px);
+}
+
+.frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.corner {
+  fill: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .count {
+    display: none;
+  }
+}

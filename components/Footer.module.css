@@ -1,0 +1,147 @@
+/* A drafting sheet, with the name running off the bottom edge. */
+.end {
+  --dot: #0a0a0b66;
+
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  grid-template: 1fr auto auto / 1fr 1fr 1fr;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.top {
+  grid-area: 1 / 1 / 2 / 3;
+  padding: max(92px, 11vh) var(--px) 5vh;
+}
+
+.top h2 {
+  max-width: 7em;
+  font-size: clamp(44px, 6.7vw, 122px);
+}
+
+.top p {
+  max-width: 23em;
+  margin: 1.3em 0 1.4em;
+  font-size: clamp(19px, 1.6vw, 27px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.blocks {
+  grid-area: 1 / 3;
+  min-height: 300px;
+  border-left: 2px dotted var(--dot);
+}
+
+/* Above the canvas of the name, which reaches higher than its letters. */
+.place,
+.pages,
+.links {
+  position: relative;
+  z-index: 1;
+  padding: 18px var(--px) 4.4vh;
+  border-top: 2px dotted var(--dot);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.place {
+  padding-top: 24px;
+}
+
+.pages,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 2px 26px;
+  border-left: 2px dotted var(--dot);
+}
+
+.pages a,
+.links a {
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.pages a:hover,
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* The letters are 97.5% of the sheet wide and stand on the bottom edge. Only the tail of the y runs off it. */
+.name {
+  grid-area: 3 / 1 / 4 / 4;
+  position: relative;
+  height: 12.33cqw;
+  font-family: var(--logo);
+  font-size: 17cqw;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.name > span {
+  position: absolute;
+  left: 0.06cqw;
+  top: -0.155em;
+}
+
+.covered {
+  color: transparent;
+}
+
+.overlay {
+  position: absolute;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .end {
+    grid-template: auto auto auto auto auto / 1fr;
+    align-content: end;
+  }
+
+  .top {
+    grid-area: 2 / 1;
+    padding-top: 6vh;
+    padding-bottom: 5vh;
+  }
+
+  .blocks {
+    grid-area: 1 / 1;
+    height: 46lvh;
+    border-left: 0;
+    border-bottom: 2px dotted var(--dot);
+  }
+
+  .place,
+  .pages,
+  .links {
+    grid-column: 1;
+    border-left: 0;
+    padding-bottom: 14px;
+  }
+
+  .links {
+    padding-bottom: 4vh;
+  }
+
+  .name {
+    grid-area: auto / 1;
+    height: 25.7cqw;
+    font-size: 35.72cqw;
+  }
+
+  .name > span {
+    left: -1.25cqw;
+  }
+
+  .lastName {
+    display: none;
+  }
+}

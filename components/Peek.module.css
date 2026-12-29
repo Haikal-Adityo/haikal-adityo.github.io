@@ -1,0 +1,74 @@
+.peek {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: min(33vw, 470px);
+  aspect-ratio: 1.6;
+  border-radius: 14px;
+  pointer-events: none;
+  clip-path: inset(50% 0 50% 0 round 14px);
+  /* Closed, the clip still leaves a hairline, so hide it once it is shut. */
+  visibility: hidden;
+  transition:
+    clip-path 0.4s var(--ease),
+    visibility 0s 0.4s;
+  will-change: transform;
+}
+
+.peek[data-open] {
+  clip-path: inset(0 round 14px);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.peek > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.peek > div[data-shown] {
+  opacity: 1;
+}
+
+.peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.peek span {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+/* Gone as soon as a project sheet opens. */
+:global(html:has(section[data-sheet]:target)) .peek,
+.peek:empty {
+  display: none;
+}
+
+@media (max-width: 760px), (hover: none) {
+  .peek {
+    display: none;
+  }
+}

@@ -1,0 +1,125 @@
+/* Slides over the hero, which stays pinned underneath. */
+.work {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text);
+}
+
+/*
+ * With motion, each panel stays pinned while the next one slides over it.
+ * Very short windows would cut a pinned panel off, so there they just scroll.
+ */
+@media (min-height: 560px) {
+  :global(html[data-motion]) .panel {
+    --toolbar: calc(100lvh - 100svh);
+
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+  }
+}
+
+.panel h2 {
+  position: absolute;
+  z-index: 2;
+  left: var(--px);
+  top: 13svh;
+  max-width: 7em;
+  font-size: clamp(54px, 10.6vw, 190px);
+  font-stretch: 104%;
+}
+
+.meta {
+  position: absolute;
+  z-index: 2;
+  left: var(--px);
+  bottom: calc(4.5svh + var(--toolbar, 0px));
+  width: min(25vw, 360px);
+}
+
+.meta a {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 0;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.picture {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 66vw;
+  height: 66svh;
+  overflow: hidden;
+  clip-path: inset(calc((1 - var(--shown, 1)) * 100%) 0 0 0);
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  /* Settles while it is uncovered, and ends with the top of the screen in view. */
+  transform: translateY(calc((1 - var(--shown, 1)) * 10%));
+  transform-origin: 0 0;
+  transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.picture:hover img {
+  scale: 1.04;
+}
+
+@media (max-width: 760px) {
+  /* The picture takes all the room under the text. */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    padding: 96px 0 0;
+  }
+
+  .panel h2 {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin: 0 var(--px) 0.3em;
+    font-size: 13.6vw;
+  }
+
+  .meta {
+    position: relative;
+    left: 0;
+    bottom: auto;
+    width: auto;
+    margin: 0 var(--px);
+    font-size: 17px;
+  }
+
+  .meta a {
+    margin: 4px 0 14px;
+  }
+
+  .picture {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+/* The phone picture is cut at the bottom if it has to, never at the side. */
+@media (max-width: 560px) {
+  .picture {
+    max-height: calc(100vw * 1500 / 1080);
+    margin-top: auto;
+  }
+}

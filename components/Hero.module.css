@@ -1,0 +1,249 @@
+/* From 0 (the wall lies back in its window) to 1 (it fills the screen), set by HeroStage. */
+@property --open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* The pointer, from -0.5 to 0.5. */
+@property --lean-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --lean-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/*
+ * With motion, the stage is taller than the hero, so the hero stays pinned for
+ * 75% of a screen while the wall opens, then for one more screen while the first
+ * project panel slides over it. Without motion it is as tall as the hero.
+ */
+.stage {
+  /* Phones: the part of the screen that the browser's own bar can cover. */
+  --toolbar: 0px;
+
+  position: relative;
+  z-index: 0;
+}
+
+:global(html[data-motion]) .stage {
+  --toolbar: calc(100lvh - 100svh);
+  --hero: max(100lvh, 600px);
+
+  height: calc(2.75 * var(--hero));
+  margin-bottom: calc(-1 * var(--hero));
+}
+
+:global(html[data-motion]) .hero {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.say {
+  position: absolute;
+  z-index: 2;
+  left: var(--px);
+  bottom: calc(5svh + var(--toolbar));
+  width: min(43vw, 820px);
+}
+
+.say h1 {
+  font-family: var(--logo);
+  font-size: min(13.2vw, 29svh);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  margin: 0 0 0.24em -0.045em;
+}
+
+.line {
+  display: block;
+  position: relative;
+  width: max-content;
+}
+
+.covered {
+  color: transparent;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 1;
+  display: block;
+}
+
+.lede {
+  max-width: 17em;
+  font-size: clamp(21px, 2vw, 34px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.actions a {
+  padding: 15px 0;
+  font-weight: 600;
+}
+
+.actions .primary {
+  padding: 15px 24px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.actions .primary:hover {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+/* The wall lies back inside a rounded window cut out of the hero. */
+.wall {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  --closed: calc(1 - var(--open));
+
+  clip-path: inset(
+    calc(76px * var(--closed)) calc(var(--px) * var(--closed))
+      calc((var(--px) + var(--toolbar)) * var(--closed)) calc(47vw * var(--closed)) round
+      calc(26px * var(--closed))
+  );
+  perspective: 2400px;
+}
+
+.tilt {
+  /* The last two keep the wall as large as a very tall or very wide screen. */
+  --w: max(min(27vw, 48svh), 21svh, 21.5vw);
+  --grow: 0.12;
+  /* How far the opened wall moves left, in columns, to sit in the middle of the screen. */
+  --centre: 0.5;
+
+  position: absolute;
+  --closed: calc(1 - var(--open));
+
+  left: calc(
+    50vw + 22vw * var(--closed) - var(--centre) * var(--w) * (1 + var(--grow)) * var(--open)
+  );
+  top: calc(50% * var(--open) + 53svh * var(--closed));
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale(calc(1 + var(--grow) * var(--open)))
+    rotateX(calc(50deg * var(--closed) - 8deg * var(--lean-y)))
+    rotateZ(calc(-32deg * var(--closed) + 7deg * var(--lean-x)));
+}
+
+.column {
+  position: absolute;
+  left: calc((var(--i) - 1.5) * var(--w) * 1.07);
+  top: calc(var(--w) * -2.7);
+  width: var(--w);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--i) * 90px - 25%));
+}
+
+.column:nth-child(even) {
+  transform: translateY(calc(var(--i) * -90px));
+}
+
+.column a {
+  display: block;
+  margin-bottom: calc(var(--w) * 0.07);
+  border-radius: calc(var(--w) * 0.035);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.column img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .column a:hover {
+    transform: translateZ(70px);
+  }
+}
+
+@media (max-width: 760px) {
+  .say {
+    width: auto;
+    right: var(--px);
+    bottom: calc(26px + var(--toolbar));
+  }
+
+  .say h1 {
+    font-size: min(22vw, 17svh);
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+
+  .wall {
+    clip-path: inset(
+      calc(64px * var(--closed)) calc(var(--px) * var(--closed))
+        calc((50svh + var(--toolbar)) * var(--closed)) calc(var(--px) * var(--closed)) round
+        calc(26px * var(--closed))
+    );
+  }
+
+  .tilt {
+    --w: min(46vw, 26svh);
+    --grow: 0.25;
+
+    left: 50vw;
+    top: calc(50% * var(--open) + (32px + 25svh) * var(--closed));
+  }
+}
+
+/* ---------- the intro: the page rises while the black sheet lifts off it ---------- */
+
+:global(html[data-intro]) .hero {
+  animation: rise 0.95s var(--ease) var(--lift-at) both;
+}
+
+:global(html[data-intro="lift"]) .hero {
+  animation: rise-now 0.6s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(26lvh);
+  }
+}
+
+@keyframes rise-now {
+  from {
+    transform: translateY(26lvh);
+  }
+}

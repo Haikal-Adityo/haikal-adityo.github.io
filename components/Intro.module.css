@@ -1,0 +1,144 @@
+.sheet {
+  display: none;
+}
+
+/* CSS alone plays it, so it starts with the first paint and never waits for JavaScript. */
+:global(html[data-intro]) .sheet {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: 100lvh;
+  border-radius: 0 0 clamp(24px, 2.6vw, 48px) clamp(24px, 2.6vw, 48px);
+  background: var(--ink);
+  animation: lift 0.95s var(--ease) var(--lift-at) both;
+}
+
+:global(html[data-intro="lift"]) .sheet {
+  animation: lift-now 0.6s var(--ease) both;
+}
+
+.logo {
+  height: min(34vh, 46vw);
+  overflow: visible;
+}
+
+.logo path,
+.logo rect {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A thick line in the mask uncovers the dashes along the outline. */
+.logo .reveal {
+  stroke: #fff;
+  stroke-width: 26px;
+  stroke-dasharray: 1;
+  animation: draw 1.6s cubic-bezier(0.45, 0, 0.35, 1) 0.15s both;
+}
+
+/* Gone once the letter is filled, or its edge looks rough. */
+.logo .dashes {
+  stroke-dasharray: 6 4;
+  animation: leave 0.25s linear 2.7s both;
+}
+
+/* Two waves that rise inside the letter, the grey one a little ahead. */
+.logo .wave {
+  fill: var(--white);
+  stroke: none;
+  animation: flow 1.5s linear infinite;
+}
+
+.logo .behind .wave {
+  opacity: 0.35;
+  animation-duration: 2.1s;
+  animation-direction: reverse;
+}
+
+.level {
+  animation: rise 1.35s cubic-bezier(0.45, 0.05, 0.4, 1) 1.55s both;
+}
+
+.behind {
+  animation-delay: 1.4s;
+}
+
+/* The selection around it, as on the letters of the name. */
+.logo .frame {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.logo .corner {
+  fill: var(--white);
+  stroke: none;
+}
+
+.selection {
+  animation: select 2.75s linear 0.15s both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* From below the letter to above it, waves included. */
+@keyframes rise {
+  from {
+    transform: translateY(780px);
+  }
+  to {
+    transform: translateY(-50px);
+  }
+}
+
+/* One wave length. */
+@keyframes flow {
+  to {
+    transform: translateX(-640px);
+  }
+}
+
+@keyframes select {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  5%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes lift {
+  from {
+    border-radius: 0;
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes lift-now {
+  from {
+    border-radius: 0;
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}

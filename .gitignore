@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# made by scripts/make-small-pictures.mjs
+/public/projects/small/
+
+# env
+.env*
+!.env.example
+
+# logs
+npm-debug.log*
+
+# editor / os
+.vscode/
+.DS_Store
+Thumbs.db

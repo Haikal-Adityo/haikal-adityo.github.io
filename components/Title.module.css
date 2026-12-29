@@ -1,0 +1,5 @@
+/* Fold Text brings its own spacing. The titles already have theirs. */
+.title :global(.fold-text) {
+  line-height: inherit;
+  letter-spacing: inherit;
+}

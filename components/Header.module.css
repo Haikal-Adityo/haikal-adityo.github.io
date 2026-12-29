@@ -1,0 +1,244 @@
+/* Full width at the top of the page, a compact floating bar after scrolling. */
+.bar {
+  --highlight: #0a0a0b12;
+
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100%;
+  height: 76px;
+  padding: 0 var(--px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 17px;
+  transition:
+    translate 0.45s var(--ease),
+    width 0.55s var(--ease),
+    top 0.55s var(--ease),
+    height 0.55s var(--ease),
+    padding 0.55s var(--ease),
+    background 0.3s,
+    color 0.3s,
+    border-radius 0.55s;
+}
+
+.bar a {
+  text-decoration: none;
+}
+
+.name {
+  justify-self: start;
+  padding: 12px 0;
+  font-family: var(--logo);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+}
+
+.nav a {
+  position: relative;
+  padding: 11px 17px;
+}
+
+.highlight {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 0);
+  border-radius: 10px;
+  background: var(--highlight);
+  opacity: var(--shown, 0);
+  transform: translateX(var(--x, 0));
+  transition:
+    transform 0.45s var(--ease),
+    width 0.45s var(--ease),
+    opacity 0.25s;
+}
+
+.collab {
+  justify-self: end;
+}
+
+/* Two lines that turn into a cross. */
+.menuButton {
+  display: none;
+  position: relative;
+  justify-self: end;
+  width: 48px;
+  height: 48px;
+}
+
+.menuButton i {
+  position: absolute;
+  left: 11px;
+  top: 23px;
+  width: 26px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease);
+}
+
+.menuButton i:first-child {
+  transform: translateY(-4.5px);
+}
+
+.menuButton i:last-child {
+  transform: translateY(4.5px);
+}
+
+.menuButton[aria-expanded="true"] i:first-child {
+  transform: rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] i:last-child {
+  transform: rotate(-45deg);
+}
+
+.bar:is([data-floating], [data-menu]) {
+  --highlight: #ffffff24;
+
+  top: 12px;
+  width: min(760px, calc(100% - 24px));
+  height: 60px;
+  padding: 0 8px 0 20px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.bar:is([data-floating], [data-menu]) .collab {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+.bar:is([data-floating], [data-menu]) .collab:hover {
+  background: var(--white);
+}
+
+.bar:is([data-floating], [data-menu])[data-on-dark],
+.bar[data-menu] {
+  --highlight: #0a0a0b14;
+
+  background: var(--white);
+  color: var(--ink);
+}
+
+.bar:is([data-floating], [data-menu])[data-on-dark] .collab:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The footer has its own links. Come back for anyone who tabs into the bar. */
+.bar[data-away]:not([data-menu], :has(:focus-visible)) {
+  translate: -50% -130%;
+}
+
+/* A black sheet that comes down over the page, and lifts off again. */
+.menu {
+  display: none;
+  position: fixed;
+  z-index: 45;
+  inset: 0 0 auto;
+  height: 100lvh;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 80px var(--px) 30px;
+  overflow: auto;
+  border-radius: 0 0 28px 28px;
+  background: var(--ink);
+  color: var(--white);
+  visibility: hidden;
+  transform: translateY(-101%);
+  transition:
+    transform 0.6s var(--ease),
+    border-radius 0.6s var(--ease),
+    visibility 0s 0.6s;
+}
+
+.menu[data-open] {
+  visibility: visible;
+  border-radius: 0;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* The links follow the sheet one by one. They leave with it, all at once. */
+.menu a {
+  width: fit-content;
+  font-size: min(15vw, 13svh);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(-0.7em);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s;
+}
+
+.menu[data-open] a {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.22s + var(--order, 0) * 0.055s);
+}
+
+.menu a:nth-last-child(2) {
+  --order: 1;
+}
+
+.menu a:nth-last-child(3) {
+  --order: 2;
+}
+
+.menu a:nth-last-child(4) {
+  --order: 3;
+}
+
+.menu a:nth-last-child(5) {
+  --order: 4;
+}
+
+.menu a:last-child {
+  color: var(--blue);
+}
+
+@media (max-width: 760px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+    height: 64px;
+  }
+
+  .bar:is([data-floating], [data-menu]) {
+    padding-left: 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  /* The menu needs JavaScript. */
+  :global(html[data-js]) .menuButton {
+    display: block;
+  }
+
+  :global(html[data-js]) .menu {
+    display: flex;
+  }
+
+  /* It is in the menu, and below the name. */
+  .bar .collab {
+    display: none;
+  }
+}

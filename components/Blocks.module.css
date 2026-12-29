@@ -1,0 +1,101 @@
+.area {
+  position: relative;
+  user-select: none;
+}
+
+/* Hidden until it has dropped in. Without JavaScript the column stays empty. */
+.block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--width) * var(--scale, 1));
+  height: calc(var(--height) * var(--scale, 1));
+  visibility: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.block:active {
+  cursor: grabbing;
+}
+
+.face {
+  width: var(--width);
+  height: var(--height);
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: var(--height);
+  text-align: center;
+  transform: scale(var(--scale, 1));
+  transform-origin: 0 0;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.light {
+  color: var(--white);
+}
+
+.search {
+  padding: 0 22px;
+  color: #6f6f77;
+  text-align: left;
+}
+
+.initials {
+  font-size: 34px;
+}
+
+.letters {
+  font-size: 58px;
+  letter-spacing: -0.05em;
+}
+
+.code {
+  font-family: var(--mono);
+  font-size: 32px;
+  letter-spacing: -0.06em;
+}
+
+.toggle {
+  position: relative;
+  transition: background 0.25s;
+}
+
+.toggle u {
+  position: absolute;
+  top: 8px;
+  left: 64px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: left 0.25s var(--ease);
+}
+
+.toggle[data-off] {
+  background: #c9ccd4 !important;
+}
+
+.toggle[data-off] u {
+  left: 8px;
+}

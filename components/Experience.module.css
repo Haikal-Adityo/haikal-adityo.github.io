@@ -1,0 +1,65 @@
+/* Three columns that hang from their own line: the dates, then the place and the role. */
+.experience {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Any spare height goes above and below, not between the lines. */
+  justify-content: center;
+  padding: 14vh var(--px) 12vh;
+  background: var(--white);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(44px, 5vw, 96px);
+}
+
+.head h2 {
+  font-size: clamp(46px, 7.4vw, 134px);
+}
+
+.experience dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px clamp(20px, 2.4vw, 46px);
+}
+
+.experience dl div {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  border-top: 2px solid;
+}
+
+.experience dt {
+  margin-bottom: 0.35em;
+  font-size: clamp(27px, 3.4vw, 66px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* First to look at, last to be read out. */
+.dates {
+  order: -1;
+  margin-bottom: clamp(20px, 1.9vw, 36px);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .experience dl {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dates {
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+}

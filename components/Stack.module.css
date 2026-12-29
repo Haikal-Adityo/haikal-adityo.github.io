@@ -1,0 +1,173 @@
+/*
+ * The drawing on the left, as tall as the window allows. On the right the title
+ * and one tile for each sheet. All of it fits on one screen.
+ */
+.stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(28px, 3.4vw, 72px);
+  align-items: stretch;
+  padding: max(92px, 10vh) var(--px) 4vh;
+  background: var(--white);
+}
+
+/* The tiles measure their text by the width of this column. */
+.main {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vh, 34px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.head h2 {
+  font-size: clamp(46px, min(7.4vw, 13vh), 134px);
+}
+
+.head p {
+  max-width: 19em;
+}
+
+/* The sheet that belongs to the hovered tile slides out. */
+.stack [data-layer] {
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.stack:has(.tile:nth-child(1):hover) [data-layer="0"],
+.stack:has(.tile:nth-child(2):hover) [data-layer="1"],
+.stack:has(.tile:nth-child(3):hover) [data-layer="2"],
+.stack:has(.tile:nth-child(4):hover) [data-layer="3"],
+.stack:has(.tile:nth-child(5):hover) [data-layer="4"],
+.stack:has(.tile:nth-child(6):hover) [data-layer="5"] {
+  transform: translate(54px, 24px);
+}
+
+.stack dl {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(4px, 1.1vh, 10px);
+  grid-column: 1 / -1;
+  padding: clamp(12px, 2vh, 28px) clamp(20px, 1.7vw, 32px);
+  border-radius: 20px;
+  color: var(--ink);
+}
+
+/* Two by two: Databases and Cloud, then Tools and AI agents. */
+@media (min-width: 761px) {
+  .tile:nth-child(3) {
+    grid-column: span 9;
+  }
+
+  .tile:nth-child(4) {
+    grid-column: span 11;
+  }
+
+  .tile:nth-child(5) {
+    grid-column: span 12;
+  }
+
+  .tile:nth-child(6) {
+    grid-column: span 8;
+  }
+}
+
+.tile dt {
+  font-weight: 500;
+}
+
+.tile dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.14em 0.6em;
+  /* Small enough for every tile to keep its names on one line. */
+  font-size: clamp(20px, min(3.65cqw, 5vh), 46px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
+
+/* An invisible copy keeps the width, so a stretched name never pushes others to a new line. */
+.tool {
+  position: relative;
+  font-stretch: 76%;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.tool::before {
+  content: attr(data-name);
+  visibility: hidden;
+}
+
+.tool span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition:
+    font-stretch 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    color 0.2s,
+    background 0.2s;
+}
+
+.tool:hover span {
+  z-index: 1;
+  font-stretch: 81%;
+}
+
+.tool sup {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 15px;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: 1.35em;
+  /* Makes room when the name stretches. */
+  transition: translate 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.tool:hover sup {
+  translate: 0.75em 0;
+}
+
+/* Shows a picture of a project that used it. */
+.used span {
+  background: linear-gradient(var(--ink), var(--ink)) 0 96% / 100% 0.06em no-repeat;
+}
+
+.used:hover span {
+  background-size: 100% 100%;
+  color: var(--white);
+}
+
+@media (max-width: 760px) {
+  .stack {
+    grid-template-columns: 1fr;
+    padding: 14vh var(--px) 10vh;
+  }
+
+  .stack dl {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .tile dd {
+    font-size: 27px;
+  }
+}

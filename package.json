@@ -1,0 +1,32 @@
+{
+  "name": "haikal-adityo-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "pictures": "node scripts/make-small-pictures.mjs",
+    "predev": "npm run pictures",
+    "dev": "next dev",
+    "prebuild": "npm run pictures",
+    "build": "next build",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^5.0.3",
+    "gsap": "^3.15.1",
+    "matter-js": "^0.20.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5"
+  }
+}

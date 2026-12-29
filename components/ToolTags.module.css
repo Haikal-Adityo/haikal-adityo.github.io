@@ -1,0 +1,30 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags span {
+  display: block;
+  padding: 5px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.tags span::first-letter {
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .tags span {
+    padding: 3px 9px;
+    font-size: 14px;
+  }
+}

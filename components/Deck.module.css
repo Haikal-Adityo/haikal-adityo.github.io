@@ -1,0 +1,94 @@
+.deck {
+  position: relative;
+  isolation: isolate;
+}
+
+.slot {
+  position: relative;
+}
+
+.start {
+  position: absolute;
+  top: 0;
+}
+
+.sheet {
+  position: relative;
+  background: var(--white);
+}
+
+/* The first sheet lies on top. */
+.slot:nth-last-child(2) {
+  z-index: 1;
+}
+
+.slot:nth-last-child(3) {
+  z-index: 2;
+}
+
+.slot:nth-last-child(4) {
+  z-index: 3;
+}
+
+.slot:nth-last-child(5) {
+  z-index: 4;
+}
+
+/*
+ * Each slot starts one screen before its sheet, under the end of the sheet
+ * above. That gives the sheet one screen of scrolling to lie still.
+ */
+:global(html[data-motion]) .slot:not(:first-child) {
+  margin-top: -100lvh;
+  pointer-events: none;
+}
+
+/* A real box, because a pinned sheet stops where a padding would end. */
+:global(html[data-motion]) .slot:not(:first-child)::before {
+  content: "";
+  display: block;
+  height: 100lvh;
+}
+
+:global(html[data-motion]) .slot:not(:first-child) .start {
+  top: 100lvh;
+}
+
+:global(html[data-motion]) .sheet {
+  overflow: clip;
+  pointer-events: auto;
+}
+
+:global(html[data-motion]) .sheet,
+:global(html[data-motion]) .content {
+  display: grid;
+  min-height: 100lvh;
+}
+
+/* Its top at the top of the screen, also when the sheet is taller than that. */
+:global(html[data-motion]) .slot:not(:first-child) .sheet {
+  position: sticky;
+  bottom: min(0px, 100lvh - var(--height, 100lvh));
+}
+
+/* Less than the sheet above still covers, so no gap opens between them. */
+:global(html[data-motion]) .slot:not(:first-child) .content {
+  transform: translateY(calc(var(--covered, 1) * 28lvh));
+}
+
+/* The edge of the paper. */
+:global(html[data-motion]) .slot:not(:last-child) .sheet {
+  border-radius: 0 0 clamp(24px, 2.6vw, 48px) clamp(24px, 2.6vw, 48px);
+  box-shadow: 0 10px 50px rgb(10 10 11 / calc(var(--covers, 1) * 0.4));
+}
+
+/* The shadow of the sheet above. */
+:global(html[data-motion]) .slot:not(:first-child) .sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: var(--ink);
+  opacity: calc(var(--covered, 1) * 0.6);
+  pointer-events: none;
+}

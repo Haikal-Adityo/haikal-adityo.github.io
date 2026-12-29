@@ -1,0 +1,136 @@
+:root {
+  --ink: #0a0a0b;
+  --white: #ffffff;
+  --blue: #8fb8ff;
+  --green: #b9dfae;
+  --peach: #f9c896;
+  --lilac: #c9b6ff;
+  --live: #1f9d55;
+  --focus: #2f6bff;
+  /* Between rows. */
+  --line: #0a0a0b33;
+
+  /* Side padding of every section. */
+  --px: max(2.4vw, 18px);
+  --ease: cubic-bezier(0.7, 0, 0.15, 1);
+
+  --sans: var(--font-mona-sans), system-ui, sans-serif;
+  --logo: var(--font-haikal-logo), var(--sans);
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* Set once the page has loaded, so a link from outside lands on its section at once. */
+html[data-smooth] {
+  scroll-behavior: smooth;
+}
+
+/* When the sheet of the intro starts to lift. The sheet and the hero below it move together. */
+html[data-intro] {
+  --lift-at: 3.1s;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* The project picture changes shape on its way, so crop it instead of stretching it. */
+::view-transition-image-pair(project-picture) {
+  overflow: hidden;
+}
+
+::view-transition-old(project-picture),
+::view-transition-new(project-picture) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* The page stays put behind an open project sheet or the email window. */
+html:has(section[data-sheet]:target),
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 18px/1.45 var(--sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

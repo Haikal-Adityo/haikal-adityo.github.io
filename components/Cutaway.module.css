@@ -1,0 +1,291 @@
+/* The still version, for reduced motion: the sheets already apart, each beside its label. */
+.cutaway {
+  position: relative;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.pin {
+  position: relative;
+  padding: 13svh var(--px) 4svh;
+  overflow: hidden;
+}
+
+.title {
+  max-width: 8.8em;
+  font-size: clamp(46px, 7.4vw, 134px);
+  text-wrap: balance;
+}
+
+.split {
+  --w: min(40vw, 900px);
+  --gap: calc(var(--w) * 0.42);
+
+  display: grid;
+  grid-template-columns: minmax(0, 390px) 1fr;
+  align-items: center;
+  margin: 4svh 0;
+}
+
+.layers {
+  display: grid;
+  gap: calc(var(--w) * 0.06);
+}
+
+.layers li {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.layers b {
+  display: block;
+  margin-bottom: 0.16em;
+  font-size: clamp(42px, 4.6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.scene {
+  position: relative;
+  height: calc(var(--w) * 1.72);
+  perspective: 2600px;
+}
+
+.camera {
+  position: absolute;
+  left: 56%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-36deg);
+}
+
+.sheet {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -0.3);
+  width: var(--w);
+  height: calc(var(--w) * 0.6);
+  overflow: hidden;
+  container-type: size;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.screen {
+  box-shadow: 0 0 0 1.5px #4a4a52;
+  transform: translateZ(calc(var(--gap) * 1.5));
+}
+
+.screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layout {
+  background: #fff4ef;
+  transform: translateZ(calc(var(--gap) * 0.5));
+}
+
+.layout i {
+  position: absolute;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.api {
+  background: #191a1d;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1.5px #55575e;
+  transform: translateZ(calc(var(--gap) * -0.5));
+}
+
+.api pre {
+  margin: 0;
+  padding: 5cqh 5cqw;
+  font: 500 5.3cqh/1.5 var(--mono);
+}
+
+.key {
+  color: #ff9a73;
+}
+
+.path {
+  color: #ffd9c9;
+}
+
+.data {
+  transform: translateZ(calc(var(--gap) * -1.5));
+}
+
+.data table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  background: #ff9a73;
+  font: 500 4.8cqh/1 var(--mono);
+}
+
+.data td,
+.data th {
+  padding: 0 2.4cqw;
+  border: 1.5px solid var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.data th {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.note {
+  font-size: 15px;
+  color: #b9bac0;
+}
+
+@media (max-width: 760px) {
+  .title {
+    font-size: 13vw;
+  }
+
+  .split {
+    --w: 72vw;
+    --gap: calc(var(--w) * 0.36);
+
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .scene {
+    order: -1;
+    height: calc(var(--w) * 1.6);
+  }
+
+  .camera {
+    left: 50%;
+  }
+
+  .layers {
+    gap: 24px;
+  }
+
+  .layers li {
+    font-size: 18px;
+  }
+}
+
+/* ---------- with motion: pinned, and driven by CutawayStage ---------- */
+
+:global(html[data-motion]) .cutaway {
+  height: 560lvh;
+}
+
+:global(html[data-motion]) .pin {
+  --toolbar: calc(100lvh - 100svh);
+  --w: min(52vw, 88svh);
+
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  padding: 0;
+}
+
+:global(html[data-motion]) .title {
+  position: absolute;
+  z-index: 3;
+  left: var(--px);
+  top: max(13svh, 84px);
+  /* Three lines have to end above the screen. */
+  font-size: clamp(46px, min(7.4vw, 12.4svh), 134px);
+}
+
+:global(html[data-motion]) .split {
+  --w: inherit;
+
+  display: contents;
+}
+
+:global(html[data-motion]) .scene {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+/* Where the first frame starts, so nothing jumps when the script takes over. */
+:global(html[data-motion]) .camera {
+  left: 50%;
+  transform: translateY(30lvh) scale(1.12);
+}
+
+:global(html[data-motion]) .sheet {
+  transform: none;
+  transition: opacity 0.4s;
+}
+
+:global(html[data-motion]) .layers li {
+  position: absolute;
+  z-index: 3;
+  left: var(--px);
+  /* Never on top of the note. */
+  bottom: calc(max(15svh, 4svh + 80px) + var(--toolbar));
+  width: min(27vw, 390px);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+:global(html[data-motion]) .layers li[data-active] {
+  opacity: 1;
+}
+
+:global(html[data-motion]) .layers b {
+  font-size: clamp(50px, 6.4vw, 112px);
+}
+
+:global(html[data-motion]) .note {
+  position: absolute;
+  left: var(--px);
+  bottom: calc(4svh + var(--toolbar));
+  /* Stays beside the screen while it lies flat. */
+  max-width: max(130px, 50vw - 0.58 * var(--w) - var(--px));
+}
+
+@media (max-width: 760px) {
+  :global(html[data-motion]) .pin {
+    --w: 86vw;
+  }
+
+  :global(html[data-motion]) .title {
+    font-size: 13vw;
+  }
+
+  :global(html[data-motion]) .camera {
+    transform: translateY(12lvh);
+  }
+
+  :global(html[data-motion]) .layers li {
+    right: var(--px);
+    bottom: calc(max(11svh, 4svh + 56px) + var(--toolbar));
+    width: auto;
+  }
+
+  :global(html[data-motion]) .note {
+    right: var(--px);
+    max-width: none;
+  }
+}
+
+/* Phones held sideways. */
+@media (max-height: 480px) {
+  :global(html[data-motion]) .title {
+    font-size: 10svh;
+  }
+
+  :global(html[data-motion]) .layers b {
+    font-size: 36px;
+  }
+
+  :global(html[data-motion]) .layers li {
+    font-size: 16px;
+  }
+}
